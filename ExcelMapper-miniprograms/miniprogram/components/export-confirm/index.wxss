@@ -1,0 +1,155 @@
+.ec-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mask);
+  z-index: 1000;
+}
+.ec-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  background: var(--card);
+  border-radius: 40rpx 40rpx 0 0;
+  animation: ec-up 0.22s ease-out;
+  padding: 0 36rpx;
+  text-align: center;
+}
+@keyframes ec-up {
+  from {
+    transform: translateY(30%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.ec-grabber {
+  width: 88rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: var(--line);
+  margin: 20rpx auto 24rpx;
+}
+.ec-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.ec-subtitle {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--text-3);
+  margin-bottom: 32rpx;
+}
+.ec-info {
+  padding: 8rpx 28rpx;
+  text-align: left;
+}
+.ec-row {
+  padding: 26rpx 0;
+  border-bottom: 2rpx solid var(--line);
+}
+.ec-row:last-child {
+  border-bottom: none;
+}
+.ec-ico {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.ec-ico-doc {
+  background: var(--fill);
+  color: var(--text-2);
+}
+.ec-ico-grid {
+  background: var(--fill);
+  color: var(--text-2);
+}
+.ec-ico-warn {
+  background: var(--warn-bg);
+  color: var(--warn-tx);
+}
+.ec-label {
+  font-size: 30rpx;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+.ec-value {
+  margin-left: auto;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  max-width: 55%;
+}
+.ec-value.is-bad {
+  color: var(--bad-tx);
+}
+.ec-warn {
+  margin-top: 24rpx;
+  background: var(--danger-bg);
+  color: var(--bad-tx);
+  border-radius: 16rpx;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+  justify-content: center;
+}
+.ec-warn-ico {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--bad-tx);
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.ec-note {
+  margin-top: 24rpx;
+  background: var(--fill);
+  color: var(--text-2);
+  border-radius: 16rpx;
+  padding: 18rpx 22rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  text-align: left;
+}
+.ec-btns {
+  padding: 36rpx 0 28rpx;
+}
+.ec-btn {
+  flex: 1;
+}
+.ec-btn + .ec-btn {
+  margin-left: 24rpx;
+}
+.ec-spin {
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  animation: ec-rotate 0.8s linear infinite;
+}
+@keyframes ec-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

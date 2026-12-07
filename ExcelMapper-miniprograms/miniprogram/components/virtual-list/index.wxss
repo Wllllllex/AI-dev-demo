@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-height: 0;
+}
+.vl {
+  height: 100%;
+  box-sizing: border-box;
+}
+.vl-foot {
+  text-align: center;
+  color: var(--text-3);
+  font-size: 24rpx;
+  padding: 20rpx 0 4rpx;
+}
+.vl-pad {
+  height: 24rpx;
+}

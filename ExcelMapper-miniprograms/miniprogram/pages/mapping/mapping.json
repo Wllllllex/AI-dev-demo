@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "virtual-list": "/components/virtual-list/index",
+    "header-card": "/components/header-card/index",
+    "column-picker": "/components/column-picker/index",
+    "prop-sheet": "/components/prop-sheet/index",
+    "conv-sheet": "/components/conv-sheet/index",
+    "export-confirm": "/components/export-confirm/index"
+  }
+}

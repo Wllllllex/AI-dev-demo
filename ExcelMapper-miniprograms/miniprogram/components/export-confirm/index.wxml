@@ -1,0 +1,49 @@
+<block wx:if="{{visible}}">
+  <view class="ec-mask" bind:tap="onCancel"></view>
+  <view class="ec-panel">
+    <view class="ec-grabber"></view>
+    <view class="ec-title">{{exported ? '导出成功' : '导出确认'}}</view>
+    <view class="ec-subtitle">{{exported ? '文件已生成，可打开或分享' : '请确认导出信息'}}</view>
+
+    <view class="ec-info card">
+      <view class="ec-row row">
+        <view class="ec-ico ec-ico-doc">≡</view>
+        <text class="ec-label">文件名</text>
+        <text class="ec-value ellipsis">{{fileName}}</text>
+      </view>
+      <view class="ec-row row">
+        <view class="ec-ico ec-ico-grid">▦</view>
+        <text class="ec-label">数据量</text>
+        <text class="ec-value">{{rows}} 行 × {{cols}} 列</text>
+      </view>
+      <view class="ec-row row">
+        <view class="ec-ico ec-ico-warn">!</view>
+        <text class="ec-label">未匹配</text>
+        <text class="ec-value {{unmatched.length ? 'is-bad' : ''}}">{{unmatched.length ? unmatched.length + ' 列：' + unmatchedText : '0 列'}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!exported && unmatched.length}}" class="ec-warn row">
+      <view class="ec-warn-ico">!</view>
+      <text>未匹配列只保留表头，数据区留空</text>
+    </view>
+
+    <view wx:if="{{exported}}" class="ec-note">
+      想通过手机蓝牙发送？先点「分享给好友」发到聊天（好友 / 文件传输助手），在聊天中打开文件选「保存到手机」，再用系统的分享菜单选择蓝牙即可——小程序无法直接调用手机蓝牙传输文件。
+    </view>
+
+    <view class="ec-btns row safe-bottom">
+      <block wx:if="{{exported}}">
+        <view class="btn btn-ghost ec-btn" bind:tap="onOpen">打开文件</view>
+        <view class="btn btn-primary ec-btn" bind:tap="onShare">分享给好友</view>
+      </block>
+      <block wx:else>
+        <view class="btn btn-ghost ec-btn" bind:tap="onCancel">返回检查</view>
+        <view class="btn btn-primary ec-btn {{exporting ? 'is-disabled' : ''}}" bind:tap="onConfirm">
+          <view wx:if="{{exporting}}" class="ec-spin"></view>
+          <text>{{exporting ? '导出中…' : '继续导出'}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</block>

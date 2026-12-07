@@ -1,0 +1,64 @@
+<nav-bar title="模板库">
+  <text slot="right" class="tl-nav-action" bind:tap="toggleSort">{{sortLabel}}</text>
+</nav-bar>
+
+<view class="tl">
+  <view class="tl-count">已保存 <text class="tl-hl">{{savedCount}}</text> / {{limit}}</view>
+
+  <view wx:if="{{empty}}" class="tl-empty">
+    <view class="tl-empty-ico">▦</view>
+    <view>暂无模板</view>
+    <view class="tl-empty-sub">在映射页点击「保存模板」即可创建</view>
+  </view>
+
+  <view
+    wx:for="{{templates}}"
+    wx:key="id"
+    class="tl-swipe"
+    data-id="{{item.id}}"
+    bind:touchstart="onTouchStart"
+    bind:touchmove="onTouchMove"
+    bind:touchend="onTouchEnd"
+  >
+    <view
+      class="tl-card card {{item.open ? 'is-open' : ''}}"
+      data-id="{{item.id}}"
+      bind:tap="onCardTap"
+    >
+      <view class="tl-main">
+        <view class="tl-name ellipsis">{{item.name}}</view>
+        <view class="tl-meta">{{item.columnCount}} 列 · {{item.usedText}}</view>
+      </view>
+      <button
+        wx:if="{{item.shareable}}"
+        class="tl-share"
+        open-type="share"
+        data-id="{{item.id}}"
+        catch:tap="onShareTap"
+        hover-class="tl-share-hover"
+      >
+        <text class="tl-share-ico">↗</text>
+        <text>分享</text>
+      </button>
+      <view wx:else class="tl-share is-disabled" catch:tap="onShareBlocked">
+        <text class="tl-share-ico">↗</text>
+        <text>分享</text>
+      </view>
+      <view class="arrow"></view>
+    </view>
+    <view class="tl-del" catch:tap="onDelete" data-id="{{item.id}}">删除</view>
+  </view>
+
+  <!-- 撤销横幅（5 秒） -->
+  <view wx:if="{{pending}}" class="tl-pending row">
+    <text class="tl-pending-text ellipsis">已删除「{{pending.name}}」</text>
+    <text class="tl-pending-undo" bind:tap="onUndo">撤销({{pending.remain}})</text>
+  </view>
+
+  <view class="tl-foot safe-bottom">
+    <view wx:if="{{!empty}}" class="tl-hint row">
+      <text class="tl-hint-ico">🗑</text> 左滑可删除模板 · 点「分享」转发模板
+    </view>
+    <view class="btn btn-primary" bind:tap="goBack">返回</view>
+  </view>
+</view>

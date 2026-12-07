@@ -1,0 +1,160 @@
+<nav-bar title="{{title}}" />
+
+<view class="mp-col">
+  <!-- 已自动套用模板横幅（可撤销，IT-06） -->
+  <view wx:if="{{banner}}" class="mp-banner row">
+    <text class="mp-banner-text ellipsis">{{banner}}</text>
+    <text class="mp-banner-undo" bind:tap="onUndoTemplate">撤销</text>
+    <view class="mp-banner-x" bind:tap="dismissBanner">×</view>
+  </view>
+
+  <!-- 输入 / 输出摘要卡 -->
+  <view class="mp-sum card">
+    <view wx:if="{{inputMeta}}" class="mp-sum-row row">
+      <view class="mp-sum-ico mp-sum-in">X</view>
+      <text class="mp-sum-k ellipsis">输入 · {{inputMeta.name}}</text>
+      <text class="mp-sum-v">{{inputMeta.rows}} 行 × {{inputMeta.cols}} 列</text>
+    </view>
+    <view class="mp-sum-row row">
+      <view class="mp-sum-ico mp-sum-out">▦</view>
+      <text class="mp-sum-k ellipsis">输出 · {{outputMeta.name}}</text>
+      <text class="mp-sum-v">{{outputMeta.cols}} 列</text>
+    </view>
+  </view>
+
+  <!-- 配对进度 -->
+  <view class="mp-prog">
+    <view class="row">
+      <view class="mp-prog-label">已配对 <text class="mp-prog-hl">{{paired}}</text> / {{total}}</view>
+      <view class="prog-track">
+        <view class="prog-fill" style="width:{{percent}}%"></view>
+      </view>
+    </view>
+    <view class="mp-prog-num">{{paired}} / {{total}}</view>
+  </view>
+
+  <!-- 输出列卡片（分页渲染） -->
+  <virtual-list
+    class="mp-list"
+    loading="{{loadingMore}}"
+    hasMore="{{hasMore}}"
+    bind:loadmore="onLoadMore"
+  >
+    <view class="mp-cards">
+      <header-card
+        wx:for="{{displayed}}"
+        wx:key="key"
+        item="{{item}}"
+        bind:cardtap="onCardTap"
+      />
+    </view>
+  </virtual-list>
+
+  <!-- 底部操作（固定悬浮，始终可见） -->
+  <view class="mp-foot">
+    <view wx:if="{{allMatched}}" class="btn btn-primary mp-finish {{exporting ? 'is-disabled' : ''}}" hover-class="btn-hover" bind:tap="onFinishMatch">
+      {{exporting ? '正在输出文档…' : '完成映射匹配'}}
+    </view>
+    <view class="mp-foot-row row">
+      <view class="btn btn-ghost mp-foot-btn" hover-class="btn-hover" bind:tap="onPreview">
+        <text class="mp-foot-ico">▣</text> 预览数据
+      </view>
+      <view class="btn btn-ghost mp-foot-btn" hover-class="btn-hover" bind:tap="onSaveTemplate">
+        <text class="mp-foot-ico">⛁</text> 保存模板
+      </view>
+      <view class="btn btn-primary mp-foot-btn" hover-class="btn-hover" bind:tap="onExport">
+        <text class="mp-foot-ico">↓</text> 导出内容
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 选列抽屉 -->
+<column-picker
+  visible="{{pickerVisible}}"
+  target-name="{{pickerTarget}}"
+  candidates="{{pickerCandidates}}"
+  recommended="{{pickerRecommended}}"
+  used-counts="{{pickerUsed}}"
+  conv-counts="{{pickerConvCounts}}"
+  mode="{{pickerMode}}"
+  show-fixed-option="{{pickerMode === 'map'}}"
+  show-seq-option="{{pickerMode === 'map'}}"
+  show-link-option="{{pickerMode === 'map'}}"
+  show-conv-option="{{pickerMode === 'map'}}"
+  bind:bindchange="onPickerChange"
+  bind:fixedrequest="onPickerFixed"
+  bind:seqrequest="onPickerSeq"
+  bind:linkrequest="onPickerLink"
+  bind:convrequest="onPickerConv"
+  bind:convcancel="onPickerConvCancel"
+  bind:convbind="onPickerConvBind"
+  bind:closed="closePicker"
+/>
+
+<!-- 列属性抽屉 -->
+<prop-sheet
+  visible="{{propVisible}}"
+  column-name="{{propName}}"
+  binding-text="{{propBinding}}"
+  has-binding="{{propHasBinding}}"
+  kind="{{propKind}}"
+  value="{{propValue}}"
+  is-first="{{propIsFirst}}"
+  show-seq-option="{{propShowSeq}}"
+  has-conv="{{propHasConv}}"
+  conv-text="{{propConvText}}"
+  show-conv-option="{{propShowConv}}"
+  conv-sample="{{propConvSample}}"
+  bind:propchange="onPropChange"
+  bind:bindrequest="onPropBindRequest"
+  bind:convrequest="onPropConvRequest"
+  bind:convclear="onPropConvClear"
+  bind:closed="onPropClosed"
+/>
+
+<!-- 折算抽屉 -->
+<conv-sheet
+  visible="{{convVisible}}"
+  column-name="{{convName}}"
+  source-name="{{convSourceName}}"
+  sample="{{convSample}}"
+  op="{{convOp}}"
+  value="{{convValue}}"
+  has-conv="{{convHas}}"
+  bind:convchange="onConvChange"
+  bind:convclear="onConvClear"
+  bind:closed="onConvClosed"
+/>
+
+<!-- 导出确认 / 导出成功 -->
+<export-confirm
+  visible="{{confirmVisible}}"
+  file-name="{{fileName}}"
+  rows="{{expRows}}"
+  cols="{{expCols}}"
+  unmatched="{{unmatchedNames}}"
+  exporting="{{exporting}}"
+  exported="{{exported}}"
+  bind:cancel="onConfirmCancel"
+  bind:exportrequest="onExportRequest"
+  bind:openrequest="onExportOpen"
+  bind:sharerequest="onExportShare"
+/>
+
+<!-- 数据预览弹层 -->
+<block wx:if="{{previewVisible}}">
+  <view class="mp-pv-mask" bind:tap="closePreview"></view>
+  <view class="mp-pv">
+    <view class="mp-pv-title">预览数据 <text class="mp-pv-sub">前 {{previewRows.length}} 行</text></view>
+    <scroll-view scroll-x class="mp-pv-scroll" show-scrollbar="{{false}}">
+      <view class="mp-pv-head row">
+        <view wx:for="{{previewHeaders}}" wx:key="*this" class="mp-pv-th ellipsis">{{item}}</view>
+      </view>
+      <view wx:for="{{previewRows}}" wx:key="index" class="mp-pv-tr row">
+        <view wx:for="{{item}}" wx:for-item="cell" wx:key="index" class="mp-pv-td ellipsis">{{cell}}</view>
+      </view>
+    </scroll-view>
+    <view class="btn btn-ghost mp-pv-close" bind:tap="closePreview">关闭</view>
+  </view>
+</block>

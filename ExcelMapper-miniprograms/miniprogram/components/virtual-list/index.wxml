@@ -1,0 +1,14 @@
+<scroll-view
+  class="vl"
+  scroll-y
+  enhanced
+  show-scrollbar="{{false}}"
+  lower-threshold="160"
+  style="{{height ? 'height:' + height : ''}}"
+  bindscrolltolower="onLower"
+>
+  <slot />
+  <view wx:if="{{loading}}" class="vl-foot">加载中…</view>
+  <view wx:elif="{{!hasMore}}" class="vl-foot">已到底部</view>
+  <view class="vl-pad"></view>
+</scroll-view>

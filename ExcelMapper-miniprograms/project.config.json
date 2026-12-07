@@ -1,0 +1,47 @@
+{
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "appid": "wx68f05fc5f0b8cbbb",
+  "projectname": "ExcelMapper小程序",
+  "description": "ExcelMapper 表头映射导出 微信小程序版 V1.6（依据软件设计说明书 V1.1 实现；V1.2 增加小程序分享与企业微信适配；V1.3 电脑端微信改为选择本地 Excel 或拖拽文件；V1.4 表格行数上限调整为 99999999 行；V1.5 修复电脑端导入 xlsx 表头乱码、支持已匹配列折算并新增模板分享；V1.6 修复企业微信电脑版自定义导航栏显示异常与导入一直停留在「解析中」的问题）",
+  "libVersion": "3.4.10",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": [
+      {
+        "value": "assets/share-cover.png",
+        "type": "file"
+      }
+    ]
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "simulatorPluginLibVersion": {}
+}

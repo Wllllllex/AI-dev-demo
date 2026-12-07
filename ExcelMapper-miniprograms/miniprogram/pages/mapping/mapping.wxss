@@ -1,0 +1,216 @@
+/* 映射页：100vh 弹性列布局，中间列表滚动 */
+.mp-col {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 32rpx 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+/* 模板横幅 */
+.mp-banner {
+  flex-shrink: 0;
+  background: var(--brand-weak);
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+}
+.mp-banner-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--info-tx);
+}
+.mp-banner-undo {
+  color: var(--brand);
+  font-weight: 600;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+.mp-banner-x {
+  color: var(--text-3);
+  font-size: 32rpx;
+  margin-left: 16rpx;
+  padding: 0 4rpx;
+  flex-shrink: 0;
+}
+/* 摘要卡 */
+.mp-sum {
+  flex-shrink: 0;
+  padding: 20rpx 28rpx;
+}
+.mp-sum-row {
+  padding: 10rpx 0;
+}
+.mp-sum-ico {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.mp-sum-in {
+  background: #e7f4ec;
+  color: #1e7145;
+}
+.mp-sum-out {
+  background: var(--brand-weak);
+  color: var(--brand);
+}
+.mp-sum-k {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.mp-sum-v {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-left: 16rpx;
+}
+/* 进度 */
+.mp-prog {
+  flex-shrink: 0;
+  padding: 28rpx 8rpx 24rpx;
+}
+.mp-prog-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+.mp-prog-hl {
+  color: var(--brand);
+}
+.mp-prog-num {
+  text-align: right;
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 12rpx;
+}
+/* 列表 */
+.mp-list {
+  flex: 1;
+  min-height: 0;
+}
+.mp-cards {
+  padding-top: 4rpx;
+  /* 避让固定底部按钮栏（含"完成映射匹配"时的双行高度 + 安全区） */
+  padding-bottom: 320rpx;
+}
+/* 底部按钮：固定悬浮在页面底部，滚动列表时始终可见 */
+.mp-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding: 20rpx 32rpx 24rpx;
+  padding-bottom: calc(24rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.mp-finish {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+  flex-shrink: 0;
+}
+.mp-foot-row {
+  display: flex;
+  align-items: center;
+}
+.mp-foot-btn {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+}
+.mp-foot-btn + .mp-foot-btn {
+  margin-left: 16rpx;
+}
+.mp-foot-ico {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+/* 预览弹层 */
+.mp-pv-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mask);
+  z-index: 1000;
+}
+.mp-pv {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  background: var(--card);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx;
+  animation: mp-pv-up 0.22s ease-out;
+  padding-bottom: calc(32rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+@keyframes mp-pv-up {
+  from {
+    transform: translateY(30%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.mp-pv-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 20rpx;
+}
+.mp-pv-sub {
+  font-size: 24rpx;
+  color: var(--text-3);
+  font-weight: 400;
+  margin-left: 12rpx;
+}
+.mp-pv-scroll {
+  max-height: 46vh;
+  white-space: nowrap;
+}
+.mp-pv-head {
+  background: var(--fill);
+  border-radius: 12rpx 12rpx 0 0;
+}
+.mp-pv-th,
+.mp-pv-td {
+  min-width: 220rpx;
+  max-width: 320rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  color: var(--text-1);
+  border-bottom: 2rpx solid var(--line);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.mp-pv-th {
+  font-weight: 600;
+}
+.mp-pv-tr:last-child .mp-pv-td {
+  border-bottom: none;
+}
+.mp-pv-close {
+  margin-top: 28rpx;
+}

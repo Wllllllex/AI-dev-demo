@@ -1,0 +1,9 @@
+<view class="hc card" bind:tap="onTap">
+  <view class="hc-no">{{item.no}}</view>
+  <view class="hc-main">
+    <view class="hc-name ellipsis">{{item.name}}</view>
+    <view class="hc-sub ellipsis {{item.subWarn ? 'is-warn' : ''}}">{{item.sub}}</view>
+  </view>
+  <view class="badge badge-{{item.badgeType}}">{{item.badgeText}}</view>
+  <view class="arrow hc-arrow"></view>
+</view>

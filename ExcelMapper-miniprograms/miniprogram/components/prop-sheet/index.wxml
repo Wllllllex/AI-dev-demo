@@ -1,0 +1,141 @@
+<block wx:if="{{visible}}">
+  <view class="ps-mask" bind:tap="onCancel"></view>
+  <view class="ps-panel">
+    <view class="ps-grabber"></view>
+    <view class="ps-head">
+      <text class="ps-title">列属性</text>
+      <text class="ps-col ellipsis">{{columnName}}</text>
+    </view>
+    <view class="ps-binding">
+      <view class="ps-binding-info">
+        <text class="ps-binding-label">当前绑定：</text>
+        <text class="ps-binding-name {{hasBinding ? '' : 'is-none'}}" bind:tap="onRebind">{{hasBinding ? bindingText : '未绑定输入列'}}</text>
+      </view>
+      <view class="ps-rebind-btn" hover-class="is-hover" bind:tap="onRebind">
+        <text class="ps-rebind-ico">⇄</text>
+        <text>{{hasBinding ? '重新选列' : '选择输入列'}}</text>
+      </view>
+    </view>
+
+    <!-- 折算状态：可修改或取消折算（恢复原数据） -->
+    <view wx:if="{{hasConv}}" class="ps-conv">
+      <view class="ps-conv-head row">
+        <view class="ps-ico">±</view>
+        <view class="ps-main">
+          <view class="ps-label">已折算 {{convText}}</view>
+          <view class="ps-desc">导出按折算后的数值写入，原始数据不变</view>
+        </view>
+      </view>
+      <view class="ps-conv-acts row">
+        <view class="ps-conv-act" hover-class="is-hover" bind:tap="onConvEdit">修改折算</view>
+        <view class="ps-conv-act is-danger" hover-class="is-hover" bind:tap="onConvClear">取消折算</view>
+      </view>
+    </view>
+
+    <!-- 固定值 -->
+    <view class="ps-opt {{selected === 'fixed' ? 'is-on' : ''}}" bind:tap="onSelect" data-key="fixed">
+      <view class="ps-view row">
+        <view class="ps-ico ps-ico-t">T</view>
+        <view class="ps-main">
+          <view class="ps-label">固定值</view>
+          <view class="ps-desc">每行写入同一段文本</view>
+        </view>
+        <view class="ps-radio {{selected === 'fixed' ? 'is-on' : ''}}"></view>
+      </view>
+      <view wx:if="{{selected === 'fixed'}}" class="ps-fixed row">
+        <view class="ps-cal">▦</view>
+        <input
+          class="ps-fixed-input"
+          value="{{fixedValue}}"
+          maxlength="{{valueMax}}"
+          placeholder="输入固定值"
+          placeholder-class="ps-ph"
+          catch:tap="noop"
+          bindinput="onFixedInput"
+        />
+        <view wx:if="{{fixedValue}}" class="ps-clear" catch:tap="onClearFixed">×</view>
+      </view>
+      <view wx:if="{{selected === 'fixed'}}" class="ps-counter">{{fixedValue.length}}/{{valueMax}}</view>
+    </view>
+
+    <!-- 匹配关联 -->
+    <view class="ps-opt {{selected === 'link' ? 'is-on' : ''}}" bind:tap="onSelect" data-key="link">
+      <view class="ps-view row">
+        <view class="ps-ico ps-ico-link">∞</view>
+        <view class="ps-main">
+          <view class="ps-label">匹配关联</view>
+          <view class="ps-desc">把去重取值逐项翻译</view>
+        </view>
+        <view class="ps-radio {{selected === 'link' ? 'is-on' : ''}}"></view>
+      </view>
+    </view>
+
+    <!-- 折算（已绑定输入列的映射列显示）：对输入数值加减乘除后写入 -->
+    <view wx:if="{{showConvOption}}" class="ps-opt {{selected === 'conv' ? 'is-on' : ''}}" bind:tap="onSelect" data-key="conv">
+      <view class="ps-view row">
+        <view class="ps-ico ps-ico-conv">±</view>
+        <view class="ps-main">
+          <view class="ps-label">折算</view>
+          <view class="ps-desc">对「{{bindingText}}」的数值加 / 减 / 乘 / 除后写入</view>
+        </view>
+        <view class="ps-radio {{selected === 'conv' ? 'is-on' : ''}}"></view>
+      </view>
+      <view wx:if="{{selected === 'conv'}}" class="ps-conv-form">
+        <view class="ps-conv-ops row">
+          <view
+            wx:for="{{convOps}}"
+            wx:key="key"
+            class="ps-conv-op {{convOp === item.key ? 'is-on' : ''}}"
+            catch:tap="onConvOp"
+            data-key="{{item.key}}"
+          >{{item.label}}</view>
+        </view>
+        <view class="ps-fixed row">
+          <view class="ps-cal">{{convOpLabel}}</view>
+          <input
+            class="ps-fixed-input"
+            type="digit"
+            value="{{convValue}}"
+            placeholder="输入折算数值"
+            placeholder-class="ps-ph"
+            catch:tap="noop"
+            bindinput="onConvValue"
+          />
+        </view>
+        <view class="ps-conv-preview">
+          示例：{{convSampleBefore}} → <text class="ps-conv-result">{{convSampleAfter}}</text>
+        </view>
+        <view wx:if="{{!convValid}}" class="ps-conv-warn">请输入有效数值（除数不能为 0）</view>
+      </view>
+    </view>
+
+    <!-- 序号（首列或序列预设/已设序列的列显示，SDD 4.8 + 选列抽屉序列入口） -->
+    <view wx:if="{{isFirst || showSeqOption}}" class="ps-opt {{selected === 'seq' ? 'is-on' : ''}}" bind:tap="onSelect" data-key="seq">
+      <view class="ps-view row">
+        <view class="ps-ico ps-ico-seq">#</view>
+        <view class="ps-main">
+          <view class="ps-label">序号</view>
+          <view class="ps-desc">自动生成 1—N</view>
+        </view>
+        <view class="ps-radio {{selected === 'seq' ? 'is-on' : ''}}"></view>
+      </view>
+    </view>
+
+    <!-- 不绑定 -->
+    <view class="ps-opt {{selected === 'none' ? 'is-on' : ''}}" bind:tap="onSelect" data-key="none">
+      <view class="ps-view row">
+        <view class="ps-ico ps-ico-none">⊘</view>
+        <view class="ps-main">
+          <view class="ps-label">不绑定</view>
+          <view class="ps-desc">导出时该列留空</view>
+        </view>
+        <view class="ps-radio {{selected === 'none' ? 'is-on' : ''}}"></view>
+      </view>
+    </view>
+
+    <view class="ps-btns row safe-bottom">
+      <view class="btn btn-ghost ps-btn" bind:tap="onCancel">取消</view>
+      <view class="btn btn-primary ps-btn" bind:tap="onConfirm">确定</view>
+    </view>
+  </view>
+</block>

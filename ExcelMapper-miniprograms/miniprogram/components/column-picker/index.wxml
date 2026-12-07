@@ -1,0 +1,112 @@
+<block wx:if="{{visible}}">
+  <view class="cp-mask" bind:tap="onMaskTap"></view>
+  <view class="cp-panel">
+    <view class="cp-grabber"></view>
+    <view class="cp-head">
+      <view class="cp-head-main row">
+        <view wx:if="{{mode === 'conv'}}" class="cp-back" hover-class="is-hover" bind:tap="onBackToMap">‹</view>
+        <text class="cp-title">{{mode === 'conv' ? '选择折算输入列' : '选择输入列'}}</text>
+      </view>
+      <text class="cp-target ellipsis">{{targetName}}</text>
+    </view>
+    <view class="cp-search">
+      <view class="cp-search-ico"></view>
+      <input
+        class="cp-input"
+        placeholder="搜索列名或示例值"
+        placeholder-class="cp-ph"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onInput"
+        bindblur="onInputBlur"
+      />
+    </view>
+    <scroll-view class="cp-list" scroll-y show-scrollbar="{{false}}" style="padding-bottom:{{keyboardHeight}}px">
+      <block wx:if="{{mode === 'map'}}">
+        <!-- 快捷入口：2×2 紧凑排布，减少首屏占用 -->
+        <view class="cp-quick">
+          <view wx:if="{{showFixedOption}}" class="cp-quick-cell" hover-class="is-hover" bind:tap="onPickFixed">
+            <view class="cp-ico is-brand">T</view>
+            <view class="cp-quick-main">
+              <view class="cp-quick-name">固定值</view>
+              <view class="cp-quick-desc">每行同一文本</view>
+            </view>
+          </view>
+
+          <view wx:if="{{showSeqOption}}" class="cp-quick-cell" hover-class="is-hover" bind:tap="onPickSeq">
+            <view class="cp-ico is-brand">#</view>
+            <view class="cp-quick-main">
+              <view class="cp-quick-name">序列</view>
+              <view class="cp-quick-desc">1—N 顺序填充</view>
+            </view>
+          </view>
+
+          <view wx:if="{{showLinkOption}}" class="cp-quick-cell" hover-class="is-hover" bind:tap="onPickLink">
+            <view class="cp-ico is-brand">∞</view>
+            <view class="cp-quick-main">
+              <view class="cp-quick-name">匹配关联</view>
+              <view class="cp-quick-desc">去重值逐项翻译</view>
+            </view>
+          </view>
+
+          <view wx:if="{{showConvOption}}" class="cp-quick-cell" hover-class="is-hover" bind:tap="onPickConv">
+            <view class="cp-ico is-brand">±</view>
+            <view class="cp-quick-main">
+              <view class="cp-quick-name">折算</view>
+              <view class="cp-quick-desc">加 / 减 / 乘 / 除</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:if="{{recItem}}">
+        <view class="cp-sec row">
+          <text class="cp-sec-main">推荐</text>
+          <text class="cp-sec-note">基于当前映射场景推荐</text>
+          <view class="cp-info">i</view>
+        </view>
+        <view class="cp-item is-rec" bind:tap="onPick" data-index="{{recItem.index}}">
+          <view class="cp-ico cp-ico-doc">≡</view>
+          <view class="cp-main">
+            <view class="cp-name">{{recItem.name}}</view>
+            <view wx:if="{{recItem.sample}}" class="cp-sample ellipsis">{{recItem.sample}}</view>
+          </view>
+          <view wx:if="{{convCounts[recItem.index]}}" class="cp-conv">已折算</view>
+          <view wx:if="{{!convCounts[recItem.index]}}" class="cp-best">
+            <view class="cp-star">★</view>
+            最佳匹配
+          </view>
+          <view class="arrow"></view>
+        </view>
+      </block>
+
+      <view class="cp-sec-row row">
+        <text class="cp-sec-main">全部输入列 · {{totalCount}}</text>
+        <view class="cp-sort row" bind:tap="toggleSort">
+          <text>{{sortAlpha ? '按原始顺序' : '按字母顺序'}}</text>
+          <view class="cp-sort-i">⇅</view>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{filtered}}"
+        wx:key="index"
+        class="cp-item"
+        bind:tap="onPick"
+        data-index="{{item.index}}"
+      >
+        <view class="cp-ico cp-ico-doc">≡</view>
+        <view class="cp-main">
+          <view class="cp-name">{{item.name}}</view>
+          <view wx:if="{{item.sample}}" class="cp-sample ellipsis">示例：{{item.sample}}</view>
+        </view>
+        <view wx:if="{{convCounts[item.index]}}" class="cp-conv">已折算</view>
+        <view wx:if="{{usedCounts[item.index] > 1}}" class="cp-used">已用于 {{usedCounts[item.index]}} 列</view>
+        <view class="arrow"></view>
+      </view>
+
+      <view wx:if="{{!filtered.length}}" class="cp-empty">未找到匹配的输入列</view>
+      <view class="cp-pad"></view>
+    </scroll-view>
+  </view>
+</block>

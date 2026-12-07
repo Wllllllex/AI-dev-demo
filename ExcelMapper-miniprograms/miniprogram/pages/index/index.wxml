@@ -1,0 +1,76 @@
+<nav-bar title="Excel 表头映射" show-back="{{false}}" compact="{{isWxWorkPC}}" />
+<view class="ix page-pad">
+  <view class="ix-ver">小程序版 · {{version}}</view>
+
+  <view class="ix-hero">
+    <view class="ix-hero-line">轻松搞定 <view class="ix-hero-chip"></view></view>
+    <view class="ix-hero-line">Excel 表头映射</view>
+  </view>
+  <view class="ix-hero-sub">智能匹配 · 快速转换 · 高效汇总</view>
+
+  <!-- 输入文件卡片 -->
+  <view class="ix-card card {{isPC && !inputFile ? 'ix-drop' : ''}}" bind:tap="pickInput">
+    <view class="ix-badge">输入文件</view>
+    <block wx:if="{{inputFile}}">
+      <view class="ix-file row">
+        <view class="xl-ico">X</view>
+        <view class="ix-file-main">
+          <view class="ix-file-name ellipsis">{{inputFile.name}}</view>
+          <view class="ix-file-meta">{{inputFile.rows}} 行 · {{inputFile.cols}} 列</view>
+        </view>
+        <view class="ix-swap" catch:tap="pickInput">更换</view>
+      </view>
+      <view class="ix-grid">
+        <view wx:for="{{gridIn}}" wx:key="index" class="ix-cell {{item}}">
+          <view wx:if="{{item}}" class="ix-dot {{item}}"></view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="ix-empty">{{isDevtools ? '开发者工具中请直接选择本地 Excel 文件测试' : (isWxWorkPC ? '企业微信电脑版暂不支持点击选择，请将 Excel 文件拖入此框' : (isPC ? '点击选择本地 Excel 文件，或将文件拖入此框' : '点击选择聊天中的 Excel 文件'))}}</view>
+  </view>
+
+  <!-- 输出模板卡片 -->
+  <view class="ix-card card {{isPC && !output ? 'ix-drop' : ''}}" bind:tap="pickOutput">
+    <view class="ix-badge">输出模板</view>
+    <block wx:if="{{output}}">
+      <view class="ix-file row">
+        <view class="xl-ico">X</view>
+        <view class="ix-file-main">
+          <view class="ix-file-name ellipsis">{{output.name}}.xlsx</view>
+          <view class="ix-file-meta">{{output.cols}} 列</view>
+        </view>
+        <view class="ix-swap" catch:tap="pickOutput">更换</view>
+      </view>
+      <view class="ix-grid">
+        <view wx:for="{{gridOut}}" wx:key="index" class="ix-cell {{item}}">
+          <view wx:if="{{item}}" class="ix-dot {{item}}"></view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="ix-empty">{{isDevtools ? '开发者工具中请直接选择本地模板文件' : (isWxWorkPC ? '企业微信电脑版暂不支持点击选择，请将模板文件拖入此框' : (isPC ? '点击选择本地模板文件，或将文件拖入此框' : '点击选择输出模板文件'))}}</view>
+  </view>
+
+  <!-- 提示条：点击进入帮助页 -->
+  <view class="ix-tip" bind:tap="goHelp" hover-class="ix-tip-hover" hover-stay-time="80">
+    <view class="ix-tip-main row">
+      <view class="ix-tip-ico">💡</view>
+      <view class="ix-tip-text"><block wx:if="{{isDevtools}}">开发者工具无法访问微信聊天记录，点击卡片可直接选择本地文件测试；从聊天记录（如文件传输助手）选择文件请在真机预览/真机调试中进行</block><block wx:elif="{{isWxWorkPC}}">企业微信电脑版暂不支持点击选择本地文件：请把 Excel 文件直接拖入小程序窗口
+拖入后会询问作为输入文件还是输出模板；如无法拖入，请在个人微信电脑版打开本小程序</block><block wx:elif="{{isPC}}">电脑版微信：点击卡片选择本地 Excel 文件，或直接把 Excel 文件拖入小程序窗口
+拖入后会询问作为输入文件还是输出模板</block><block wx:else>先把 Excel 文件发到微信聊天，如文件传输助手
+再从聊天记录中选择文件</block></view>
+    </view>
+    <view class="ix-tip-more">
+      <text>点击查看完整说明</text>
+      <view class="ix-tip-arrow"></view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="ix-foot safe-bottom">
+    <view class="btn btn-ghost" bind:tap="goTemplates">
+      <view class="ix-tpl-ico">▦</view>
+      从模板库套用
+    </view>
+    <view class="btn btn-primary {{canStart ? '' : 'is-disabled'}}" bind:tap="startMap">开始映射</view>
+  </view>
+</view>

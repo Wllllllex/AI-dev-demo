@@ -1,0 +1,9 @@
+{
+  "desc": "ExcelMapper 表头映射工具，全站不允许被索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

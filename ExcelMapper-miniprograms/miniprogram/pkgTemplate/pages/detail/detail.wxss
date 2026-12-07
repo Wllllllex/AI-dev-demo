@@ -1,0 +1,91 @@
+.td {
+  padding: 8rpx 32rpx 40rpx;
+}
+.td-head {
+  padding: 32rpx;
+}
+.td-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.td-meta {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.td-sec {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-1);
+  padding: 32rpx 8rpx 20rpx;
+}
+.td-bindings {
+  padding: 8rpx 28rpx;
+}
+.td-row {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--line);
+}
+.td-row:last-child {
+  border-bottom: none;
+}
+.td-no {
+  width: 64rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+.td-main {
+  flex: 1;
+  min-width: 0;
+}
+.td-col {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.td-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.td-desc.is-warn {
+  color: var(--bad-tx);
+}
+.td-chips {
+  padding: 24rpx 28rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+.td-chip {
+  background: var(--fill);
+  color: var(--text-2);
+  font-size: 24rpx;
+  border-radius: 10rpx;
+  padding: 10rpx 20rpx;
+  margin: 0 16rpx 16rpx 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.td-chips-empty {
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+.td-foot {
+  margin-top: 48rpx;
+}
+.td-btn {
+  flex: 1;
+}
+.td-btn.is-danger {
+  color: var(--bad-tx);
+  border-color: var(--bad-tx);
+}
+.td-btn + .td-btn {
+  margin-left: 24rpx;
+}
+.td-apply {
+  margin-top: 24rpx;
+}

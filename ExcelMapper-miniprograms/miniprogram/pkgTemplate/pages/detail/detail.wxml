@@ -1,0 +1,34 @@
+<nav-bar title="模板详情" />
+
+<view class="td">
+  <view class="td-head card">
+    <view class="td-name ellipsis">{{name}}</view>
+    <view class="td-meta">{{columnCount}} 列 · 创建于 {{createdText}}</view>
+    <view class="td-meta">最近使用：{{usedText}}</view>
+  </view>
+
+  <view class="td-sec">输出表头与绑定</view>
+  <view class="td-bindings card">
+    <view wx:for="{{bindings}}" wx:key="no" class="td-row row">
+      <view class="td-no">{{item.no < 10 ? '0' + item.no : item.no}}</view>
+      <view class="td-main">
+        <view class="td-col ellipsis">{{item.name}}</view>
+        <view class="td-desc ellipsis {{item.warn ? 'is-warn' : ''}}">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="td-sec">输入表头快照（只读）</view>
+  <view class="td-chips card">
+    <view wx:for="{{inHeaders}}" wx:key="*this" class="td-chip ellipsis">{{item}}</view>
+    <view wx:if="{{!inHeaders.length}}" class="td-chips-empty">保存时未记录输入表头</view>
+  </view>
+
+  <view class="td-foot safe-bottom">
+    <view class="row">
+      <view class="btn btn-ghost td-btn" bind:tap="onRename">重命名</view>
+      <view class="btn btn-ghost td-btn is-danger" bind:tap="onDelete">删除</view>
+    </view>
+    <view class="btn btn-primary td-apply" bind:tap="onApply">套用此模板</view>
+  </view>
+</view>

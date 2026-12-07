@@ -1,0 +1,50 @@
+.sc {
+  padding: 8rpx 32rpx 40rpx;
+}
+.sc-desc {
+  padding: 28rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.sc-run {
+  margin: 32rpx 0;
+}
+.sc-item {
+  padding: 26rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.sc-badge {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.sc-badge.is-ok {
+  background: var(--ok-bg);
+  color: var(--ok-tx);
+}
+.sc-badge.is-bad {
+  background: var(--bad-bg);
+  color: var(--bad-tx);
+}
+.sc-main {
+  flex: 1;
+  min-width: 0;
+}
+.sc-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.sc-detail {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+}

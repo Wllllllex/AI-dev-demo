@@ -1,0 +1,292 @@
+.ps-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mask);
+  z-index: 1000;
+}
+.ps-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  background: var(--card);
+  border-radius: 32rpx 32rpx 0 0;
+  animation: ps-up 0.22s ease-out;
+  padding: 0 36rpx;
+}
+@keyframes ps-up {
+  from {
+    transform: translateY(30%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.ps-grabber {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: var(--line);
+  margin: 16rpx auto 8rpx;
+}
+.ps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0 4rpx;
+}
+.ps-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.ps-col {
+  font-size: 28rpx;
+  color: var(--text-2);
+  max-width: 45%;
+}
+.ps-binding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0 20rpx;
+  font-size: 26rpx;
+}
+.ps-binding-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+.ps-binding-label {
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+.ps-binding-name {
+  color: var(--brand);
+  font-weight: 600;
+}
+.ps-binding-name.is-none {
+  color: var(--text-3);
+  font-weight: 400;
+}
+/* 重新选列：胶囊按钮样式，交互更明显 */
+.ps-rebind-btn {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--brand-weak);
+  border: 2rpx solid var(--brand);
+  color: var(--brand);
+  border-radius: 999rpx;
+  padding: 10rpx 24rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.ps-rebind-btn.is-hover {
+  opacity: 0.7;
+}
+.ps-rebind-ico {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+/* 折算状态块 */
+.ps-conv {
+  border: 3rpx solid var(--brand);
+  background: var(--brand-weak);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.ps-conv-head {
+  align-items: center;
+}
+.ps-conv-acts {
+  margin-top: 18rpx;
+}
+.ps-conv-act {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 999rpx;
+  background: var(--card);
+  border: 2rpx solid var(--brand);
+  color: var(--brand);
+  font-size: 26rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-conv-act + .ps-conv-act {
+  margin-left: 16rpx;
+}
+.ps-conv-act.is-danger {
+  border-color: var(--bad-tx);
+  color: var(--bad-tx);
+}
+.ps-conv-act.is-hover {
+  opacity: 0.7;
+}
+/* 折算选项内联表单 */
+.ps-ico-conv {
+  font-size: 38rpx;
+}
+.ps-conv-form {
+  margin-top: 20rpx;
+}
+.ps-conv-ops {
+  margin-bottom: 16rpx;
+}
+.ps-conv-op {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 14rpx;
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 26rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ps-conv-op + .ps-conv-op {
+  margin-left: 12rpx;
+}
+.ps-conv-op.is-on {
+  background: var(--brand);
+  color: #ffffff;
+}
+.ps-conv-preview {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+.ps-conv-result {
+  color: var(--brand);
+  font-weight: 600;
+}
+.ps-conv-warn {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--bad-tx);
+}
+.ps-opt {
+  border: 3rpx solid var(--line);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  transition: border-color 0.15s ease;
+}
+.ps-opt.is-on {
+  border-color: var(--brand);
+  background: var(--brand-weak);
+}
+.ps-view {
+  display: flex;
+  align-items: center;
+}
+.ps-ico {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: var(--fill);
+  color: var(--text-2);
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ps-opt.is-on .ps-ico {
+  background: var(--brand);
+  color: #ffffff;
+}
+.ps-ico-t {
+  font-size: 36rpx;
+}
+.ps-main {
+  flex: 1;
+  min-width: 0;
+  margin: 0 20rpx;
+}
+.ps-label {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.ps-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+.ps-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--line);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.ps-radio.is-on {
+  border-color: var(--brand);
+  background: var(--brand);
+  position: relative;
+}
+.ps-radio.is-on::after {
+  content: '';
+  position: absolute;
+  left: 12rpx;
+  top: 6rpx;
+  width: 12rpx;
+  height: 20rpx;
+  border-right: 4rpx solid #ffffff;
+  border-bottom: 4rpx solid #ffffff;
+  transform: rotate(45deg);
+}
+.ps-fixed {
+  margin-top: 20rpx;
+  background: var(--card);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+}
+.ps-cal {
+  color: var(--text-2);
+  font-size: 30rpx;
+  margin-right: 16rpx;
+}
+.ps-fixed-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text-1);
+}
+.ps-ph {
+  color: var(--text-3);
+}
+.ps-clear {
+  color: var(--text-3);
+  font-size: 36rpx;
+  padding: 0 8rpx;
+}
+.ps-counter {
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+.ps-btns {
+  padding: 16rpx 0 24rpx;
+}
+.ps-btn {
+  flex: 1;
+}
+.ps-btn + .ps-btn {
+  margin-left: 24rpx;
+}

@@ -1,0 +1,56 @@
+.nav-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 800;
+  background: var(--card);
+}
+.nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+.nav-left {
+  left: 16rpx;
+}
+.nav-right {
+  right: 0;
+  justify-content: flex-end;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.nav-back {
+  padding: 16rpx 24rpx;
+}
+.nav-back-arrow {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 5rpx solid var(--text-1);
+  border-bottom: 5rpx solid var(--text-1);
+  transform: rotate(45deg);
+}
+.nav-title {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 50%;
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-1);
+}
+.nav-action {
+  font-size: 30rpx;
+  color: var(--brand);
+  padding: 8rpx 8rpx;
+}

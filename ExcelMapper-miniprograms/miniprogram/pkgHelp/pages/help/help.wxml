@@ -1,0 +1,41 @@
+<nav-bar title="帮助" />
+
+<view class="hp">
+  <view class="hp-sec">使用步骤</view>
+  <view class="hp-card card">
+    <view wx:for="{{steps}}" wx:key="t" class="hp-step row">
+      <view class="hp-step-no">{{index + 1}}</view>
+      <view class="hp-step-main">
+        <view class="hp-step-t">{{item.t}}</view>
+        <view class="hp-step-d">{{item.d}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hp-sec">常见问题</view>
+  <view class="hp-card card">
+    <view
+      wx:for="{{faqs}}"
+      wx:key="q"
+      class="hp-faq"
+      data-i="{{index}}"
+      bind:tap="onToggleFaq"
+    >
+      <view class="row">
+        <view class="hp-faq-q">{{item.q}}</view>
+        <view class="hp-faq-arrow {{openFaq === index ? 'is-open' : ''}}"></view>
+      </view>
+      <view wx:if="{{openFaq === index}}" class="hp-faq-a">{{item.a}}</view>
+    </view>
+  </view>
+
+  <view class="hp-sec">隐私与数据</view>
+  <view class="hp-card card hp-privacy">
+    全程离线：解析、映射与生成全部在本地完成，无任何网络请求上传文件内容；
+    模板只保存表头与映射关系，不保存单元格数据；导出目录在卸载小程序时由系统清除。
+  </view>
+
+  <view class="hp-foot safe-bottom">
+    <view class="btn btn-ghost" bind:tap="goSelfcheck">引擎自检</view>
+  </view>
+</view>

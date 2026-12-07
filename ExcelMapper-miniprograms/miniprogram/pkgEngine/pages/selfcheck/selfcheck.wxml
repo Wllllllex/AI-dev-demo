@@ -1,0 +1,20 @@
+<nav-bar title="引擎自检" />
+
+<view class="sc">
+  <view class="sc-desc card">
+    本页校验表格解析引擎（SheetJS 分包按需加载）与核心算法是否可用。
+    若解析文件时提示"解析引擎未就绪"，可回到此页运行自检定位问题。
+  </view>
+
+  <view class="btn btn-primary sc-run {{running ? 'is-disabled' : ''}}" bind:tap="onRun">
+    {{running ? '自检中…' : '运行自检'}}
+  </view>
+
+  <view wx:for="{{items}}" wx:key="name" class="sc-item card row">
+    <view class="sc-badge {{item.ok ? 'is-ok' : 'is-bad'}}">{{item.ok ? '✓' : '✗'}}</view>
+    <view class="sc-main">
+      <view class="sc-name">{{item.name}}</view>
+      <view class="sc-detail ellipsis">{{item.detail}}</view>
+    </view>
+  </view>
+</view>

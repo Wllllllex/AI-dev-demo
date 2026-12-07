@@ -1,0 +1,58 @@
+<block wx:if="{{visible}}">
+  <view class="cv-mask" bind:tap="onCancel"></view>
+  <view class="cv-panel">
+    <view class="cv-grabber"></view>
+    <view class="cv-head">
+      <text class="cv-title">折算</text>
+      <text class="cv-col ellipsis">{{columnName}}</text>
+    </view>
+
+    <view class="cv-source row">
+      <text class="cv-source-label">折算输入列</text>
+      <text class="cv-source-name ellipsis">{{sourceName}}</text>
+    </view>
+
+    <view class="cv-form">
+      <view class="cv-form-label">运算方式</view>
+      <view class="cv-ops row">
+        <view
+          wx:for="{{ops}}"
+          wx:key="key"
+          class="cv-op {{opKey === item.key ? 'is-on' : ''}}"
+          bind:tap="onOp"
+          data-key="{{item.key}}"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="cv-form-label">折算数值</view>
+      <view class="cv-value-row row">
+        <view class="cv-op-mini">{{opLabel}}</view>
+        <input
+          class="cv-input"
+          type="digit"
+          value="{{inputValue}}"
+          placeholder="输入任意数值"
+          placeholder-class="cv-ph"
+          bindinput="onValue"
+        />
+      </view>
+
+      <view class="cv-hint">
+        <text class="cv-hint-label">示例：</text>
+        <text>{{sampleBefore}}</text>
+        <text class="cv-hint-arrow">→</text>
+        <text class="cv-hint-result">{{sampleAfter}}</text>
+      </view>
+      <view wx:if="{{!valid}}" class="cv-hint is-warn">请输入有效数值（除数不能为 0）</view>
+    </view>
+
+    <view wx:if="{{hasConv}}" class="cv-clear" hover-class="is-hover" bind:tap="onClear">
+      取消折算，恢复原数据
+    </view>
+
+    <view class="cv-btns row safe-bottom">
+      <view class="btn btn-ghost cv-btn" bind:tap="onCancel">取消</view>
+      <view class="btn btn-primary cv-btn" bind:tap="onConfirm">确定折算</view>
+    </view>
+  </view>
+</block>

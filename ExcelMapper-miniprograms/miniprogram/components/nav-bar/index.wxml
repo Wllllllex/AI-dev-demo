@@ -1,0 +1,14 @@
+<view class="nav-fixed" style="padding-top:{{statusBarHeight}}px;{{compact ? 'background:transparent;' : (bg ? 'background:' + bg : '')}}">
+  <view wx:if="{{!compact && navHeight > 0}}" class="nav-inner" style="height:{{navHeight}}px">
+    <view class="nav-side nav-left">
+      <view wx:if="{{showBack}}" class="nav-back" bind:tap="onBack">
+        <view class="nav-back-arrow"></view>
+      </view>
+    </view>
+    <view class="nav-title ellipsis" style="line-height:{{navHeight}}px">{{title}}</view>
+    <view class="nav-side nav-right" style="padding-right:{{rightInset}}px">
+      <slot name="right" />
+    </view>
+  </view>
+</view>
+<view wx:if="{{placeholder}}" style="height:{{statusBarHeight + (compact ? 0 : navHeight)}}px"></view>

@@ -1,0 +1,57 @@
+<nav-bar title="{{title}}" />
+
+<view class="rl">
+  <!-- 去重进度 -->
+  <view class="rl-prog">
+    <view class="rl-prog-label">去重 <text class="rl-hl">{{total}}</text> 项 · 未填写 <text class="rl-hl">{{total - filled}}</text> 项</view>
+    <view class="rl-prog-right">
+      <view class="prog-track rl-track">
+        <view class="prog-fill" style="width:{{percent}}%"></view>
+      </view>
+      <view class="rl-prog-num">{{filled}} / {{total}}</view>
+    </view>
+  </view>
+
+  <!-- 搜索键值 -->
+  <view class="rl-search row">
+    <view class="rl-search-ico"></view>
+    <input
+      class="rl-input"
+      placeholder="搜索键值"
+      placeholder-class="rl-ph"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onSearch"
+    />
+  </view>
+
+  <!-- 键值卡片 -->
+  <view wx:for="{{filtered}}" wx:key="k" class="rl-card card" data-i="{{index}}">
+    <view class="rl-label">{{colName}}（只读）</view>
+    <view class="rl-key">{{item.k}}</view>
+    <view class="rl-label">值（自定义映射）</view>
+    <view class="rl-value row {{item.v ? '' : 'is-empty'}}">
+      <input
+        class="rl-value-input"
+        value="{{item.v}}"
+        placeholder="请输入关联值"
+        placeholder-class="rl-ph"
+        maxlength="{{valueMax}}"
+        data-k="{{item.k}}"
+        focus="{{focusKey === item.k}}"
+        bindinput="onValueInput"
+        bindblur="onValueBlur"
+      />
+      <view class="rl-pencil" catch:tap="onFocus" data-k="{{item.k}}">✎</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!filtered.length}}" class="rl-empty">未找到匹配的键值</view>
+
+  <view class="rl-note">{{note}}</view>
+
+  <!-- 底部按钮 -->
+  <view class="rl-foot safe-bottom">
+    <view class="btn btn-primary" bind:tap="onFinish">完成填写</view>
+  </view>
+</view>

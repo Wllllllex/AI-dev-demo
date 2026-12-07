@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/mapping/mapping",
+    "pages/relation/relation"
+  ],
+  "subpackages": [
+    {
+      "root": "pkgEngine",
+      "name": "pkgEngine",
+      "pages": ["pages/selfcheck/selfcheck"]
+    },
+    {
+      "root": "pkgTemplate",
+      "name": "pkgTemplate",
+      "pages": [
+        "pages/list/list",
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkgHelp",
+      "name": "pkgHelp",
+      "pages": ["pages/help/help"]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["pkgEngine"]
+    },
+    "pages/mapping/mapping": {
+      "network": "wifi",
+      "packages": ["pkgTemplate"]
+    }
+  },
+  "supportedMaterials": [
+    {
+      "materialType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "name": "用${nickname}处理",
+      "desc": "Excel 表头映射与汇总导出",
+      "path": "pages/index/index"
+    },
+    {
+      "materialType": "application/vnd.ms-excel",
+      "name": "用${nickname}处理",
+      "desc": "Excel 表头映射与汇总导出",
+      "path": "pages/index/index"
+    }
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "Excel 表头映射",
+    "navigationBarBackgroundColor": "@navBgColor",
+    "navigationBarTextStyle": "@navTxtStyle",
+    "backgroundColor": "@bgColor",
+    "backgroundTextStyle": "@bgTxtStyle"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "__usePrivacyCheck__": true
+}
